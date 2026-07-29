@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Canvas Project Rubric — Interactive</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --navy:#0b1229;
+    --navy-2:#141d40;
+    --navy-3:#1c2a54;
+    --gold:#b6902c;
+    --gold-light:#d9b657;
+    --cream:#f6f2e7;
+    --paper:#fffdf8;
+    --ink:#1a1a1a;
+    --ink-soft:#4a4a4a;
+    --line:#ddd6c3;
+    --optional:#f4ecd8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    color:var(--ink);
+    padding:28px 0 60px;
+  }
+  #sheet{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 6px 28px rgba(11,18,41,0.18);
+  }
+  .band{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);
+    color:#fff;
+    padding:26px 36px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .band::after{
+    content:"";
+    position:absolute; right:-40px; top:-40px;
+    width:180px; height:180px;
+    border:1px solid rgba(214,182,87,0.25);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-family:'Courier New',ui-monospace,monospace;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold-light);
+    margin:0 0 6px;
+  }
+  h1{
+    font-size:28px;
+    margin:0 0 4px;
+    font-weight:700;
+    letter-spacing:.01em;
+  }
+  .band p{
+    margin:0;
+    font-size:13px;
+    color:#cfd3e6;
+    font-family:'Courier New',ui-monospace,monospace;
+  }
+  .idgrid{
+    display:grid;
+    grid-template-columns:1.3fr 1.3fr 1fr 0.7fr 0.6fr;
+    gap:10px;
+    padding:18px 36px;
+    background:var(--optional);
+    border-bottom:1px solid var(--line);
+  }
+  .idfield label{
+    display:block;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  .idfield input{
+    width:100%;
+    border:none;
+    border-bottom:1.5px solid var(--navy);
+    background:transparent;
+    font-family:Georgia,serif;
+    font-size:14px;
+    padding:3px 2px;
+    color:var(--ink);
+  }
+  .idfield input:focus{outline:none; border-bottom-color:var(--gold);}
+
+  .scale{
+    padding:12px 36px;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+    background:#fbf9f2;
+  }
+  .scale b{color:var(--navy);}
+
+  #totalbar{
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 36px;
+    background:var(--navy);
+    color:#fff;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:13px;
+  }
+  #totalbar .num{
+    font-size:20px;
+    color:var(--gold-light);
+    font-weight:bold;
+    margin-left:8px;
+  }
+
+  .rows{padding:6px 36px 4px;}
+  .rowcard{
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+  }
+  .rowcard.optional{background:linear-gradient(0deg,var(--optional),transparent 30%);}
+  .rowhead{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .rowid{
+    font-family:'Courier New',ui-monospace,monospace;
+    background:var(--navy);
+    color:var(--gold-light);
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:2px;
+    letter-spacing:.05em;
+  }
+  .rowcat{font-weight:700; font-size:15.5px; color:var(--navy);}
+  .rowskills{
+    margin-left:auto;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+  }
+  .rowintro{font-size:13.5px; margin:4px 0 6px; color:var(--ink);}
+  .rowbullets{margin:0 0 8px 0; padding-left:20px; font-size:13px; color:var(--ink-soft);}
+  .rowbullets li{margin-bottom:2px;}
+  .fieldsline{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:14px;
+    align-items:start;
+  }
+  .scorewrap label, .commentwrap label{
+    display:block;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:9.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  select.scoreselect{
+    width:100%;
+    padding:6px 8px;
+    font-family:Georgia,serif;
+    font-size:14px;
+    border:1.5px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    font-weight:700;
+  }
+  textarea.comments{
+    width:100%;
+    min-height:44px;
+    resize:vertical;
+    border:1px solid var(--line);
+    border-bottom:1.5px solid var(--navy);
+    background:#fdfcf7;
+    font-family:Georgia,serif;
+    font-size:13px;
+    padding:6px 8px;
+    color:var(--ink);
+  }
+  textarea.comments:focus, select.scoreselect:focus{outline:none; border-color:var(--gold);}
+
+  .summary{
+    padding:20px 36px 28px;
+  }
+  .summary h2{
+    font-size:16px;
+    color:var(--navy);
+    border-bottom:2px solid var(--gold);
+    padding-bottom:6px;
+    margin:6px 0 14px;
+  }
+  .summarygrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:14px;
+  }
+  .summarybox label{
+    display:block;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:9.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  .summarybox .readout{
+    font-size:22px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  textarea.feedback{
+    width:100%;
+    min-height:70px;
+    border:1px solid var(--line);
+    border-bottom:1.5px solid var(--navy);
+    background:#fdfcf7;
+    font-family:Georgia,serif;
+    font-size:13.5px;
+    padding:8px;
+    color:var(--ink);
+  }
+  .siglines{
+    display:flex; gap:30px; margin-top:18px;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .siglines input{
+    border:none; border-bottom:1px solid var(--navy);
+    background:transparent; font-family:Georgia,serif; font-size:13px;
+    padding:2px; width:200px;
+  }
+
+  .source{
+    padding:12px 36px 20px;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:9.5px;
+    color:#8a8a8a;
+    border-top:1px solid var(--line);
+  }
+
+  #controls{
+    max-width:880px; margin:14px auto 0; padding:0 4px;
+    display:flex; justify-content:flex-end; gap:10px;
+  }
+  #controls button{
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    background:var(--navy);
+    color:#fff;
+    border:1px solid var(--navy);
+    padding:9px 16px;
+    cursor:pointer;
+    border-radius:2px;
+  }
+  #controls button:hover{background:var(--navy-3);}
+  #controls button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  #controls #status{
+    align-self:center;
+    font-family:'Courier New',ui-monospace,monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:640px){
+    .idgrid{grid-template-columns:1fr 1fr;}
+    .fieldsline{grid-template-columns:1fr;}
+    .rowskills{margin-left:0;}
+    .band, .rows, .summary{padding-left:18px; padding-right:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="controls">
+  <span id="status"></span>
+  <button id="saveBtn">Save as Image</button>
+</div>
+
+<div id="sheet">
+  <div class="band">
+    <p class="eyebrow">AP Business with Personal Finance &middot; Project 1</p>
+    <h1>Business Canvas Project Rubric</h1>
+    <p>Source: AP BPF Course &amp; Exam Description, Business Canvas Project Rubric (p. 182&ndash;183), College Board</p>
+  </div>
+
+  <div class="idgrid">
+    <div class="idfield"><label>Student Name(s)</label><input type="text" id="student_name" placeholder="&nbsp;"></div>
+    <div class="idfield"><label>Business / Product Name</label><input type="text" id="business_name" placeholder="&nbsp;"></div>
+    <div class="idfield"><label>Teacher</label><input type="text" id="teacher_name" placeholder="&nbsp;"></div>
+    <div class="idfield"><label>Date</label><input type="text" id="rubric_date" placeholder="&nbsp;"></div>
+    <div class="idfield"><label>Period</label><input type="text" id="period" placeholder="&nbsp;"></div>
+  </div>
+
+  <div class="scale"><b>Scoring scale:</b> 4 = Exemplary &nbsp;|&nbsp; 3 = Proficient &nbsp;|&nbsp; 2 = Developing &nbsp;|&nbsp; 1 = Beginning &nbsp;|&nbsp; 0 = Missing / Not Attempted</div>
+
+  <div id="totalbar">
+    <span>RUNNING TOTAL</span>
+    <span><span class="num" id="totalNum">0</span> / 52 <span style="color:#9aa1c2;">(+4 optional, Row L)</span></span>
+  </div>
+
+  <div class="rows" id="rowsContainer"></div>
+
+  <div class="summary">
+    <h2>Summary</h2>
+    <div class="summarygrid">
+      <div class="summarybox">
+        <label>Total Score</label>
+        <div class="readout"><span id="totalNum2">0</span> / 52 <span style="font-size:13px;color:var(--ink-soft);">(+ up to 4 optional, Row L)</span></div>
+      </div>
+      <div class="summarybox">
+        <label>Rows Scored</label>
+        <div class="readout"><span id="scoredCount">0</span> / 13</div>
+      </div>
+    </div>
+    <label style="display:block;font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;">Overall Feedback</label>
+    <textarea class="feedback" id="overall_feedback" placeholder="Overall strengths, growth areas, and next steps..."></textarea>
+    <div class="siglines">
+      <span>Teacher Signature: <input type="text" id="sig"></span>
+      <span>Date: <input type="text" id="sigdate" style="width:110px;"></span>
+    </div>
+  </div>
+
+  <div class="source">Generated for classroom use from the official AP Business with Personal Finance CED rubric. Row L is optional per the CED and is not counted in the 52-point base total.</div>
+</div>
+
+<script>
+const ROWS = [
+  { id:"A", category:"Customer Component", skills:"2.A",
+    intro:"Students must complete the Customer Component of their Business Canvas, which includes the following elements:",
+    bullets:["Identification and validation of customer problem, need, or want","Target customer profile","Plan to build customer relationships, including sales tactic(s)","Market research findings on customer preferences","Marketing campaign, including digital marketing tool(s)","KPI(s) for customer-related goals"] },
+  { id:"B", category:"Hypothesis Testing of Customer Component Elements", skills:"2.B",
+    intro:"Students must complete hypothesis testing to validate each of the following: the customer problem, need, or want, the target customer profile, customer preferences, a digital marketing tool. Each description of hypothesis testing must include:",
+    bullets:["The hypothesis that was tested","The primary- and/or secondary-source research method(s)","The evidence collected","How the evidence shaped decision making"] },
+  { id:"C", category:"Product Component", skills:"2.A, 2.C",
+    intro:"Students must complete the Product Component of their Business Canvas, which includes the following elements:",
+    bullets:["Minimum viable product (MVP) used to assess product-market fit","Value proposition","Branding/brand identity"] },
+  { id:"D", category:"Hypothesis Testing of Product Component Elements", skills:"2.B",
+    intro:"Students must complete hypothesis testing to validate problem-solution fit, product-market fit using an MVP, and the effectiveness of branding. Each description of hypothesis testing must include:",
+    bullets:["The hypothesis that was tested","The primary- and/or secondary-source research method(s)","The evidence collected","How the evidence shaped decision making"] },
+  { id:"E", category:"Market Component", skills:"1.B, 2.A, 2.C",
+    intro:"Students must complete the Market Component of their Business Canvas, which includes the following elements:",
+    bullets:["PESTEL analysis","Plan to seek competitive advantage","Research findings on competitive landscape","KPI(s) for market-related goals","Framework analysis of market using Porter's Five Forces and/or SWOT analysis"] },
+  { id:"F", category:"Organization Component", skills:"2.C, 3.A, 3.B, 3.C, 3.D, 5.A, 5.B, 5.C, 5.D",
+    intro:"Students must complete the Organization Component of their Business Canvas, which includes the following elements:",
+    bullets:["Vision statement","Mission statement","Skills assessment","Strategic decision using PACED model"] },
+  { id:"G", category:"Operations Component", skills:"2.A, 2.C",
+    intro:"Students must complete the Operations Component of their Business Canvas, which includes the following elements:",
+    bullets:["Supply chain plan, including process(es) for producing the good or service","Marketing channel(s)","KPI(s) for operations-related goal(s)"] },
+  { id:"H", category:"Finance/Accounting Component", skills:"1.B, 2.C, 4.A",
+    intro:"Students must complete the Finance/Accounting Component of their Business Canvas, which includes the following elements:",
+    bullets:["Price and pricing strategy","Startup costs","Potential source(s) of financial capital","Revenue projection","KPI(s) for finance-related goals"] },
+  { id:"I", category:"Hypothesis Testing of Pricing Strategy", skills:"2.B, 2.C",
+    intro:"Students must complete hypothesis testing to validate the pricing strategy. The description of hypothesis testing must include:",
+    bullets:["The hypothesis that was tested","The primary- and/or secondary-source research method(s)","The evidence collected","How the evidence shaped decision making"] },
+  { id:"J", category:"Data Visualization", skills:"1.B, 2.C, 4.A",
+    intro:"Students must create a data visualization that reflects primary- or secondary-source market research findings about customer preferences and/or the market landscape. The data visualization may be a bar chart, stacked bar chart, line graph, or pie chart, or a combination of these.",
+    bullets:[] },
+  { id:"K", category:"Pitch, Written", skills:"2.A, 2.C, 4.B",
+    intro:"Students must complete a written pitch, which includes the following elements:",
+    bullets:["A brief description of your product","Your target customer profile","The problem, need, or want your product is intended to address","How or why your product creates value for customers"] },
+  { id:"L", category:"Pitch, Presentation to Audience", skills:"2.A, 2.C, 4.B", optional:true,
+    intro:"Optional: Students can deliver a 60-second oral pitch to an audience that includes an attention-getting introduction as well as the written pitch required elements.",
+    bullets:[] },
+  { id:"M", category:"Actual or Projected Income Statement", skills:"1.B, 2.C, 4.A",
+    intro:"Students must complete an actual or projected income statement, which includes the following elements:",
+    bullets:["Revenue based on product price and sales","Cost of goods sold (COGS)","Gross profit","Operating expenses","Pre-tax income"] }
+];
+
+const container = document.getElementById("rowsContainer");
+ROWS.forEach(row => {
+  const card = document.createElement("div");
+  card.className = "rowcard" + (row.optional ? " optional" : "");
+  const bulletsHtml = row.bullets.length
+    ? `<ul class="rowbullets">${row.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
+    : "";
+  card.innerHTML = `
+    <div class="rowhead">
+      <span class="rowid">ROW ${row.id}</span>
+      <span class="rowcat">${row.category}${row.optional ? " (Optional)" : ""}</span>
+      <span class="rowskills">SKILLS ${row.skills}</span>
+    </div>
+    <div class="rowintro">${row.intro}</div>
+    ${bulletsHtml}
+    <div class="fieldsline">
+      <div class="scorewrap">
+        <label>Score (0&ndash;4)</label>
+        <select class="scoreselect" data-row="${row.id}">
+          <option value="">&mdash;</option>
+          <option value="4">4 &mdash; Exemplary</option>
+          <option value="3">3 &mdash; Proficient</option>
+          <option value="2">2 &mdash; Developing</option>
+          <option value="1">1 &mdash; Beginning</option>
+          <option value="0">0 &mdash; Missing</option>
+        </select>
+      </div>
+      <div class="commentwrap">
+        <label>Evidence / Comments</label>
+        <textarea class="comments" data-row="${row.id}" placeholder="Notes, evidence, next steps..."></textarea>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function recalcTotal(){
+  let total = 0, scored = 0;
+  document.querySelectorAll("select.scoreselect").forEach(sel => {
+    if(sel.value !== ""){
+      scored++;
+      if(sel.dataset.row !== "L"){ total += parseInt(sel.value, 10); }
+    }
+  });
+  document.getElementById("totalNum").textContent = total;
+  document.getElementById("totalNum2").textContent = total;
+  document.getElementById("scoredCount").textContent = scored;
+}
+container.addEventListener("change", recalcTotal);
+recalcTotal();
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const status = document.getElementById("status");
+  const controls = document.getElementById("controls");
+  status.textContent = "Rendering...";
+  controls.style.visibility = "hidden";
+  html2canvas(document.getElementById("sheet"), {
+    backgroundColor: "#f6f2e7",
+    scale: 2,
+    useCORS: true
+  }).then(canvas => {
+    controls.style.visibility = "visible";
+    const link = document.createElement("a");
+    const nameField = document.getElementById("student_name").value.trim();
+    const fname = "Business_Canvas_Rubric" + (nameField ? "_" + nameField.replace(/\s+/g,"_") : "") + ".png";
+    link.download = fname;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    status.textContent = "Saved.";
+    setTimeout(() => status.textContent = "", 2500);
+  }).catch(err => {
+    controls.style.visibility = "visible";
+    status.textContent = "Error saving image.";
+    console.error(err);
+  });
+});
+</script>
+
+</body>
+</html>
